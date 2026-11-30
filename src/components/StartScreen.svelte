@@ -3,6 +3,7 @@
 
   export let highScore = 0;
   export let onOpenCharacterSelect: () => void = () => {};
+  export let onOpenMultiplayer: () => void = () => {};
   export let character: CharacterPalette;
 </script>
 
@@ -50,6 +51,11 @@
   <button class="char-btn" on:click={onOpenCharacterSelect}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
     <span>Choose Bird</span>
+  </button>
+
+  <button class="multiplayer-btn" on:click={onOpenMultiplayer}>
+    <span class="multiplayer-icon">↗</span>
+    <span>Online Race</span>
   </button>
 </div>
 
@@ -244,5 +250,35 @@
 
   .char-btn:active {
     transform: scale(0.96);
+  }
+
+  .multiplayer-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -16px;
+    padding: 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    background: rgba(57, 141, 160, 0.75);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .multiplayer-btn:hover {
+    background: rgba(64, 164, 180, 0.95);
+    transform: translateY(-1px);
+  }
+
+  .multiplayer-btn:active {
+    transform: scale(0.96);
+  }
+
+  .multiplayer-icon {
+    font-size: 16px;
+    line-height: 1;
   }
 </style>

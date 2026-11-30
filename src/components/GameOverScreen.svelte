@@ -2,6 +2,7 @@
   export let score = 0;
   export let highScore = 0;
   export let isNewHigh = false;
+  export let showPlayAgain = true;
 
   type Medal = { name: string; color: string; glow: string } | null;
 
@@ -44,10 +45,12 @@
     </div>
   </div>
 
-  <button class="play-button">
-    <span class="play-icon">▶</span>
-    <span>Play Again</span>
-  </button>
+  {#if showPlayAgain}
+    <button class="play-button">
+      <span class="play-icon">▶</span>
+      <span>Play Again</span>
+    </button>
+  {/if}
 </div>
 
 <style>
